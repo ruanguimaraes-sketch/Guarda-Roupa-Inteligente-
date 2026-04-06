@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Guarda-Roupa Inteligente</title>
+
+    <!-- LINK DO CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>👕 Guarda-Roupa Inteligente</h1>
+
+</body>
+</html>
+<h1>👕 Guarda-Roupa Inteligente</h1>
+
+<h2>Adicionar Roupa</h2>
+<input type="text" id="nome" placeholder="Nome">
+<input type="text" id="categoria" placeholder="Categoria">
+<input type="text" id="cor" placeholder="Cor">
+<button onclick="adicionarRoupa()">Adicionar</button>
+
+
+<h2>Lista de Roupas</h2>
+<ul id="lista"></ul>
+
+<h2>Organizar</h2>
+<button onclick="organizar()">Organizar por Categoria</button>
+<pre id="organizado"></pre>
+
+<h2>Sugerir Look</h2>
+<button onclick="sugerirLook()">Sugerir</button>
+<ul id="look"></ul>
+
+<h2>Gamificação</h2>
+<button onclick="ganharPontos()">Completar Desafio</button>
+<p id="pontos">Pontos: 0</p>
+
+<script>
+// ===============================
+// SISTEMA
+// ===============================
+
+let listaRoupas = [];
+let pontos = 0;
+
+// Adicionar roupa
+function adicionarRoupa() {
+    let nome = document.getElementById("nome").value;
+    let categoria = document.getElementById("categoria").value;
+    let cor = document.getElementById("cor").value;
+
+    let roupa = { nome, categoria, cor };
+    listaRoupas.push(roupa);
+
+    atualizarLista();
+}
+
+// Atualizar lista na tela
+function atualizarLista() {
+    let ul = document.getElementById("lista");
+    ul.innerHTML = "";
+
+    listaRoupas.forEach(r => {
+        let li = document.createElement("li");
+        li.textContent = `${r.nome} (${r.categoria} | ${r.cor})`;
+        ul.appendChild(li);
+    });
+}
+
+// Organizar por categoria
+function organizar() {
+    let categorias = {};
+
+    listaRoupas.forEach(r => {
+        if (!categorias[r.categoria]) {
+            categorias[r.categoria] = [];
+        }
+        categorias[r.categoria].push(r.nome);
+    });
+
+    document.getElementById("organizado").textContent = JSON.stringify(categorias, null, 2);
+}
+
+// Sugerir look
+function sugerirLook() {
+    let camisa = listaRoupas.find(r => r.categoria.toLowerCase() === "camisa");
+    let calca = listaRoupas.find(r => r.categoria.toLowerCase() === "calça");
+    let sapato = listaRoupas.find(r => r.categoria.toLowerCase() === "sapato");
+
+    let look = document.getElementById("look");
+    look.innerHTML = "";
+
+    [camisa, calca, sapato].forEach(item => {
+        if (item) {
+            let li = document.createElement("li");
+            li.textContent = item.nome;
+            look.appendChild(li);
+        }
+    });
+}
+
+// Gamificação
+function ganharPontos() {
+    pontos += 10;
+    document.getElementById("pontos").textContent = "Pontos: " + pontos;
+}
+</script>
+
+</body>
+</html>
