@@ -1,0 +1,95 @@
+/* ===== ESTILO GERAL ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #38bdf8;
+}
+
+/* ===== CAIXAS ===== */
+section {
+    background: #1e293b;
+    padding: 15px;
+    margin: 15px auto;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* ===== INPUTS ===== */
+input {
+    width: 30%;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* ===== BOTÕES ===== */
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #38bdf8;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+}
+
+/* ===== LISTAS ===== */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #334155;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+/* ===== TEXTO ===== */
+pre {
+    background: #020617;
+    padding: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+}
+
+#pontos {
+    font-size: 18px;
+    font-weight: bold;
+    color: #22c55e;
+}
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin: 5px 0;
+}
+
+#feedback {
+    color: #22c55e;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+
+button:active {
+    transform: scale(0.95);
+}
